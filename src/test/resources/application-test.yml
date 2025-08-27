@@ -1,0 +1,10 @@
+spring:
+  mail:
+    host: localhost
+    port: 1025  
+
+email:
+  client-id: test-client
+  client-secret: test-secret
+  refresh-token: test-token
+  from-email: test@example.com

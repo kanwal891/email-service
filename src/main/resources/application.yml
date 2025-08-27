@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: email-service
+
+email:
+  client-id: ${EMAIL_CLIENT_ID}
+  client-secret: ${EMAIL_CLIENT_SECRET}
+  refresh-token: ${EMAIL_ACCESS_TOKEN}
+  from-email: ${EMAIL_FROM_EMAIL}
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+# SMTP Configuration
+mail:
+  smtp:
+    host: ${MAIL_SMTP_HOST}
+    port: ${MAIL_SMTP_PORT} 
+    auth: true
+    starttls:
+      enable: true
+    auto.mechanisms: ${MAIL_SMTP_AUTH_MECHANISMS} 
+    connectiontimeout: 10000
+    timeout: 10000
+    writetimeout: 10000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+  server:
+    url: http://localhost:8080  
+logging:
+  level:
+    com.example.emailservice: DEBUG
+    org.springframework.mail: DEBUG
+
+swagger:
+  server:
+    url: http://localhost:8080  
+  contact:
+    name: API Support Team      
+    email: support@genboot.com  
